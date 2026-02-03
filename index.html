@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courier System - Dual Notification</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #4295f5;
+        }
+
+        .nav-logo i {
+            margin-right: 10px;
+            font-size: 1.8rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-left: 30px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: #4295f5;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        .bar {
+            display: block;
+            width: 25px;
+            height: 3px;
+            margin: 5px auto;
+            background-color: #333;
+            transition: all 0.3s;
+        }
+
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            flex: 1;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 0;
+        }
+
+        .hero-content {
+            flex: 1;
+            padding-right: 40px;
+        }
+
+        .hero-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #222;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #666;
+        }
+
+        .cta-button {
+            background-color: #4295f5;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .cta-button:hover {
+            background-color: #3273c9;
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .features {
+            padding: 60px 0;
+        }
+
+        .features h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2rem;
+            color: #222;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card i {
+            font-size: 2.5rem;
+            color: #4295f5;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .feature-card p {
+            color: #666;
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-container h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #222;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            flex: 1;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background-color: #4295f5;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #3273c9;
+        }
+
+        .tracking-results, .booking-result {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .status-timeline {
+            position: relative;
+            margin: 30px 0;
+            padding-left: 20px;
+        }
+
+        .status-timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 9px;
+            height: 100%;
+            width: 2px;
+            background-color: #ddd;
+        }
+
+        .status-item {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .status-dot {
+            position: absolute;
+            left: -26px;
+            top: 5px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: #ddd;
+        }
+
+        .status-item.active .status-dot {
+            background-color: #4295f5;
+        }
+
+        .status-content {
+            margin-left: 20px;
+        }
+
+        .status-content h4 {
+            margin-bottom: 5px;
+            color: #222;
+        }
+
+        .status-content p {
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .status-time {
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .tab-link {
+            padding: 10px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #666;
+            position: relative;
+        }
+
+        .tab-link.active {
+            color: #4295f5;
+        }
+
+        .tab-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: #4295f5;
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .admin-actions {
+            margin-top: 20px;
+        }
+
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .action-card {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+        }
+
+        .action-card h4 {
+            margin-bottom: 15px;
+            color: #4295f5;
+        }
+
+        .parcel-item {
+            background-color: white;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .parcel-item h5 {
+            margin-bottom: 8px;
+            color: #4295f5;
+        }
+
+        .parcel-detail {
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+
+        .success {
+            color: #28a745;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .error {
+            color: #dc3545;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .email-test {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #f0f8ff;
+            border-radius: 8px;
+            border: 1px solid #cce5ff;
+        }
+
+        .email-test h4 {
+            margin-bottom: 15px;
+            color: #004085;
+        }
+
+        .debug-info {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            color: #666;
+            border-top: 1px solid #eee;
+            background-color: #fff;
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: #fff;
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+                padding: 20px 0;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-item {
+                margin: 15px 0;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 40px 0;
+            }
+
+            .hero-content {
+                padding-right: 0;
+                margin-bottom: 30px;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-shipping-fast"></i>
+                <span>QuickCourier</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#" class="nav-link active" data-section="home">Home</a></li>
+                <li class="nav-item"><a href="#" class="nav-link" data-section="track">Track Parcel</a></li>
+                <li class="nav-item"><a href="#" class="nav-link" data-section="book">Book Parcel</a></li>
+                <li class="nav-item"><a href="#" class="nav-link" data-section="admin-dashboard">Admin</a></li>
+                <li class="nav-item"><a href="#" class="nav-link" data-section="login" id="auth-link">Login</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Sections -->
+    <main class="main-content">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Fast & Reliable Courier Services</h1>
+                    <p>Send and receive parcels with real-time dual notifications</p>
+                    <button class="cta-button" data-section="book">Book Now</button>
+                </div>
+                <div class="hero-image">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBkPSJNNDQgMTk2YzAgMTMuMy0xMC43IDI0LTI0IDI0cy0yNC0xMC43LTI0LTI0IDEwLjctMjQgMjQtMjQgMjQgMTAuNyAyNCAyNHptNDIwLTU2SDQ4Yy0yNi41IDAtNDggMjEuNS00OCA0OHYxNjBjMCAyNi41IDIxLjUgNDggNDggNDhoNDE2YzI2LjUgMCA0OC0yMS41IDQ4LTQ4VjE4OGMwLTI2LjUtMjEuNS00OC00OC00OHptLTY0IDI0OGMwIDguOC03LjIgMTYtMTYgMTZIMTI4Yy04LjggMC0xNi03LjItMTYtMTZ2LTY0YzAtOC44IDcuMi0xNiAxNi0xNmgzMTJjOC44IDAgMTYgNy4yIDE2IDE2djY0eiIgZmlsbD0iIzQyOTVmNSIvPjwvc3ZnPg==" alt="Courier Service">
+                </div>
+            </div>
+
+            <div class="features">
+                <h2>Why Choose Our Service?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-bell"></i>
+                        <h3>Dual Notification</h3>
+                        <p>Both sender and receiver get real-time updates via email</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>Real-time Tracking</h3>
+                        <p>Track your parcel at every stage of the delivery process</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-truck"></i>
+                        <h3>Fast Delivery</h3>
+                        <p>Quick and reliable delivery services across the country</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Track Parcel Section -->
+        <section id="track" class="section">
+            <div class="form-container">
+                <h2>Track Your Parcel</h2>
+                <form id="track-form">
+                    <div class="form-group">
+                        <label for="tracking-number">Tracking Number</label>
+                        <input type="text" id="tracking-number" name="tracking_number" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Track Parcel</button>
+                </form>
+                <div id="tracking-results" class="tracking-results hidden">
+                    <h3>Parcel Status</h3>
+                    <div class="status-timeline">
+                        <div class="status-item" data-status="booked">
+                            <div class="status-dot"></div>
+                            <div class="status-content">
+                                <h4>Booked</h4>
+                                <p>Parcel has been registered in our system</p>
+                                <span class="status-time">--:--</span>
+                            </div>
+                        </div>
+                        <div class="status-item" data-status="dispatched">
+                            <div class="status-dot"></div>
+                            <div class="status-content">
+                                <h4>Dispatched</h4>
+                                <p>Parcel has left our facility</p>
+                                <span class="status-time">--:--</span>
+                            </div>
+                        </div>
+                        <div class="status-item" data-status="in transit">
+                            <div class="status-dot"></div>
+                            <div class="status-content">
+                                <h4>In Transit</h4>
+                                <p>Parcel is on the way to destination</p>
+                                <span class="status-time">--:--</span>
+                            </div>
+                        </div>
+                        <div class="status-item" data-status="out for delivery">
+                            <div class="status-dot"></div>
+                            <div class="status-content">
+                                <h4>Out for Delivery</h4>
+                                <p>Parcel is with delivery personnel</p>
+                                <span class="status-time">--:--</span>
+                            </div>
+                        </div>
+                        <div class="status-item" data-status="delivered">
+                            <div class="status-dot"></div>
+                            <div class="status-content">
+                                <h4>Delivered</h4>
+                                <p>Parcel has been successfully delivered</p>
+                                <span class="status-time">--:--</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Book Parcel Section -->
+        <section id="book" class="section">
+            <div class="form-container">
+                <h2>Book a New Parcel</h2>
+                <form id="book-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="receiver-name">Receiver Name</label>
+                            <input type="text" id="receiver-name" name="receiver_name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="receiver-email">Receiver Email</label>
+                            <input type="email" id="receiver-email" name="receiver_email" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="receiver-phone">Receiver Phone</label>
+                            <input type="tel" id="receiver-phone" name="receiver_phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="weight">Weight (kg)</label>
+                            <input type="number" id="weight" name="weight" step="0.01" min="0.1" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="pickup-address">Pickup Address</label>
+                        <textarea id="pickup-address" name="pickup_address" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="delivery-address">Delivery Address</label>
+                        <textarea id="delivery-address" name="delivery_address" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Parcel Description</label>
+                        <textarea id="description" name="description" rows="2"></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Book Parcel</button>
+                </form>
+                <div id="booking-result" class="booking-result hidden">
+                    <h3>Booking Successful!</h3>
+                    <p>Your tracking number is: <span id="tracking-number-result"></span></p>
+                    <p>You will receive notifications at every stage of the delivery process.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Dashboard Section -->
+        <section id="admin-dashboard" class="section">
+            <div class="form-container">
+                <h2>Admin Dashboard</h2>
+                
+                <div class="admin-actions">
+                    <h3>Parcel Management</h3>
+                    <div class="action-grid">
+                        <div class="action-card">
+                            <h4>Update Parcel Status</h4>
+                            <form id="update-status-form">
+                                <div class="form-group">
+                                    <label for="parcel-id">Parcel ID</label>
+                                    <input type="number" id="parcel-id" name="parcel_id" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="status">Status</label>
+                                    <select id="status" name="status" required>
+                                        <option value="booked">Booked</option>
+                                        <option value="dispatched">Dispatched</option>
+                                        <option value="in transit">In Transit</option>
+                                        <option value="out for delivery">Out for Delivery</option>
+                                        <option value="delivered">Delivered</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="submit-btn">Update Status</button>
+                            </form>
+                            <div id="update-status-result" class="hidden"></div>
+                        </div>
+                        
+                        <div class="action-card">
+                            <h4>View All Parcels</h4>
+                            <button id="view-parcels-btn" class="submit-btn">View Parcels</button>
+                            <div id="parcels-list" class="hidden"></div>
+                        </div>
+
+                        <div class="action-card">
+                            <h4>Email Test</h4>
+                            <div class="email-test">
+                                <p>Test if your email configuration is working</p>
+                                <button id="test-email-btn" class="submit-btn">Test Email</button>
+                                <div id="email-test-result" class="hidden"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="action-card" style="margin-top: 20px;">
+                        <h4>Debug Information</h4>
+                        <div class="debug-info" id="debug-info">
+                            No debug information available yet. Perform actions to see debug info.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Login/Register Section -->
+        <section id="login" class="section">
+            <div class="form-container">
+                <div class="auth-tabs">
+                    <button class="tab-link active" data-tab="login-tab">Login</button>
+                    <button class="tab-link" data-tab="register-tab">Register</button>
+                </div>
+
+                <div id="login-tab" class="auth-form active">
+                    <h2>Login to Your Account</h2>
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="login-email">Email</label>
+                            <input type="email" id="login-email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" name="password" required>
+                        </div>
+                        <button type="submit" class="submit-btn">Login</button>
+                    </form>
+                    <div class="admin-login-hint">
+                        <p><strong>Admin Login:</strong> admin@example.com / admin123</p>
+                    </div>
+                </div>
+
+                <div id="register-tab" class="auth-form">
+                    <h2>Create New Account</h2>
+                    <form id="register-form">
+                        <div class="form-group">
+                            <label for="register-name">Full Name</label>
+                            <input type="text" id="register-name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-email">Email</label>
+                            <input type="email" id="register-email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-phone">Phone Number</label>
+                            <input type="tel" id="register-phone" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password">Password</label>
+                            <input type="password" id="register-password" name="password" required>
+                        </div>
+                        <button type="submit" class="submit-btn">Register</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2023 QuickCourier - Courier System with Dual Notification</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navigation
+            const hamburger = document.querySelector('.hamburger');
+            const navMenu = document.querySelector('.nav-menu');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('.section');
+            const authLink = document.getElementById('auth-link');
+            const debugInfo = document.getElementById('debug-info');
+
+            // Check if user is logged in
+            const user = JSON.parse(localStorage.getItem('user')) || { role: 'customer' };
+            if (user && user.id) {
+                authLink.textContent = 'Logout';
+                authLink.dataset.section = 'logout';
+                
+                // Show admin dashboard if user is admin
+                if (user.role === 'admin') {
+                    document.querySelector('.nav-item:nth-child(4)').style.display = 'list-item';
+                } else {
+                    document.querySelector('.nav-item:nth-child(4)').style.display = 'none';
+                }
+            } else {
+                document.querySelector('.nav-item:nth-child(4)').style.display = 'none';
+            }
+
+            // Add debug info
+            function addDebugInfo(message) {
+                const timestamp = new Date().toLocaleTimeString();
+                debugInfo.innerHTML += `<div>[${timestamp}] ${message}</div>`;
+                debugInfo.scrollTop = debugInfo.scrollHeight;
+            }
+
+            addDebugInfo('Page loaded');
+
+            // Hamburger menu toggle
+            hamburger.addEventListener('click', function() {
+                hamburger.classList.toggle('active');
+                navMenu.classList.toggle('active');
+                addDebugInfo('Mobile menu toggled');
+            });
+
+            // Navigation link clicks
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Handle logout
+                    if (this.dataset.section === 'logout') {
+                        localStorage.removeItem('user');
+                        addDebugInfo('User logged out');
+                        window.location.reload();
+                        return;
+                    }
+                    
+                    // Change active nav link
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show corresponding section
+                    const sectionId = this.dataset.section;
+                    sections.forEach(section => {
+                        section.classList.remove('active');
+                        if (section.id === sectionId) {
+                            section.classList.add('active');
+                            addDebugInfo(`Switched to ${sectionId} section`);
+                        }
+                    });
+                    
+                    // Close mobile menu
+                    hamburger.classList.remove('active');
+                    navMenu.classList.remove('active');
+                });
+            });
+
+            // Auth tabs
+            const tabLinks = document.querySelectorAll('.tab-link');
+            const authForms = document.querySelectorAll('.auth-form');
+
+            tabLinks.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.dataset.tab;
+                    
+                    // Update active tab
+                    tabLinks.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show corresponding form
+                    authForms.forEach(form => {
+                        form.classList.remove('active');
+                        if (form.id === tabId) {
+                            form.classList.add('active');
+                        }
+                    });
+
+                    addDebugInfo(`Switched to ${tabId} tab`);
+                });
+            });
+
+            // Login form submission
+            const loginForm = document.getElementById('login-form');
+            if (loginForm) {
+                loginForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const formData = new FormData(this);
+                    
+                    // Simulate login for demo
+                    const email = document.getElementById('login-email').value;
+                    const password = document.getElementById('login-password').value;
+                    
+                    addDebugInfo(`Login attempt: ${email}`);
+                    
+                    // Demo login - in real app, this would be a fetch call
+                    if (email === 'admin@example.com' && password === 'admin123') {
+                        localStorage.setItem('user', JSON.stringify({
+                            id: 1,
+                            name: 'Admin User',
+                            email: 'admin@example.com',
+                            role: 'admin'
+                        }));
+                        addDebugInfo('Admin login successful');
+                        alert('Admin login successful!');
+                        window.location.reload();
+                    } else if (email && password) {
+                        localStorage.setItem('user', JSON.stringify({
+                            id: 2,
+                            name: 'Demo User',
+                            email: email,
+                            role: 'customer'
+                        }));
+                        addDebugInfo('User login successful');
+                        alert('Login successful!');
+                        window.location.reload();
+                    } else {
+                        addDebugInfo('Login failed: Invalid credentials');
+                        alert('Please enter valid credentials');
+                    }
+                });
+            }
+
+            // Registration form submission
+            const registerForm = document.getElementById('register-form');
+            if (registerForm) {
+                registerForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Simulate registration for demo
+                    const name = document.getElementById('register-name').value;
+                    const email = document.getElementById('register-email').value;
+                    
+                    if (name && email) {
+                        addDebugInfo(`Registration attempt: ${email}`);
+                        alert('Registration successful! Please login.');
+                        document.querySelector('.tab-link[data-tab="login-tab"]').click();
+                        document.getElementById('login-email').value = email;
+                        addDebugInfo('Registration successful');
+                    } else {
+                        addDebugInfo('Registration failed: Missing fields');
+                        alert('Please fill all fields');
+                    }
+                });
+            }
+
+            // Book parcel form submission
+            const bookForm = document.getElementById('book-form');
+            const bookingResult = document.getElementById('booking-result');
+            const trackingNumberResult = document.getElementById('tracking-number-result');
+            
+            if (bookForm) {
+                bookForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Check if user is logged in
+                    if (!user || !user.id) {
+                        addDebugInfo('Booking failed: User not logged in');
+                        alert('Please login to book a parcel');
+                        document.querySelector('.nav-link[data-section="login"]').click();
+                        return;
+                    }
+                    
+                    // Simulate booking for demo
+                    const trackingNo = 'TRK' + Math.floor(100000 + Math.random() * 900000);
+                    trackingNumberResult.textContent = trackingNo;
+                    bookingResult.classList.remove('hidden');
+                    bookForm.reset();
+                    
+                    addDebugInfo(`Parcel booked with tracking number: ${trackingNo}`);
+                    alert('Parcel booked successfully with tracking number: ' + trackingNo);
+                });
+            }
+
+            // Track parcel form submission
+            const trackForm = document.getElementById('track-form');
+            const trackingResults = document.getElementById('tracking-results');
+            
+            if (trackForm) {
+                trackForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const trackingNumber = document.getElementById('tracking-number').value;
+                    
+                    addDebugInfo(`Tracking attempt: ${trackingNumber}`);
+                    
+                    // Simulate tracking for demo
+                    if (trackingNumber) {
+                        const statuses = ['booked', 'dispatched', 'in transit', 'out for delivery', 'delivered'];
+                        const randomStatus = statuses[Math.floor(Math.random() * statuses.length)];
+                        
+                        // Update status timeline
+                        document.querySelectorAll('.status-item').forEach(item => {
+                            if (item.dataset.status === randomStatus) {
+                                item.classList.add('active');
+                                item.querySelector('.status-time').textContent = new Date().toLocaleString();
+                            } else if (statuses.indexOf(item.dataset.status) < statuses.indexOf(randomStatus)) {
+                                item.classList.add('active');
+                                item.querySelector('.status-time').textContent = new Date().toLocaleString();
+                            } else {
+                                item.classList.remove('active');
+                                item.querySelector('.status-time').textContent = '--:--';
+                            }
+                        });
+                        
+                        // Show tracking results
+                        trackingResults.classList.remove('hidden');
+                        addDebugInfo(`Tracking results shown for: ${trackingNumber}`);
+                    } else {
+                        addDebugInfo('Tracking failed: No tracking number provided');
+                        alert('Please enter a tracking number');
+                    }
+                });
+            }
+
+            // Admin Dashboard Functions
+            const updateStatusForm = document.getElementById('update-status-form');
+            if (updateStatusForm) {
+                updateStatusForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Check if user is admin
+                    if (user.role !== 'admin') {
+                        addDebugInfo('Status update failed: User not admin');
+                        alert('Only administrators can update parcel status');
+                        return;
+                    }
+                    
+                    const parcelId = document.getElementById('parcel-id').value;
+                    const status = document.getElementById('status').value;
+                    
+                    addDebugInfo(`Status update attempt: Parcel ${parcelId} to ${status}`);
+                    
+                    // Simulate status update for demo
+                    if (parcelId && status) {
+                        const resultDiv = document.getElementById('update-status-result');
+                        resultDiv.classList.remove('hidden');
+                        resultDiv.innerHTML = `<p class="success">Status updated for parcel #${parcelId} to ${status}. Notifications sent.</p>`;
+                        updateStatusForm.reset();
+                        addDebugInfo(`Status updated successfully for parcel ${parcelId}`);
+                    } else {
+                        addDebugInfo('Status update failed: Missing fields');
+                        alert('Please fill all fields');
+                    }
+                });
+            }
+
+            const viewParcelsBtn = document.getElementById('view-parcels-btn');
+            if (viewParcelsBtn) {
+                viewParcelsBtn.addEventListener('click', function() {
+                    // Check if user is admin
+                    if (user.role !== 'admin') {
+                        addDebugInfo('View parcels failed: User not admin');
+                        alert('Only administrators can view all parcels');
+                        return;
+                    }
+                    
+                    addDebugInfo('View parcels button clicked');
+                    
+                    // Simulate parcels data for demo
+                    const parcels = [
+                        { id: 1, tracking_no: 'TRK123456', status: 'dispatched', sender_name: 'John Doe', receiver_name: 'Jane Smith', created_at: '2023-08-15 10:30:45' },
+                        { id: 2, tracking_no: 'TRK654321', status: 'in transit', sender_name: 'Mike Johnson', receiver_name: 'Sarah Williams', created_at: '2023-08-14 14:22:18' },
+                        { id: 3, tracking_no: 'TRK987654', status: 'delivered', sender_name: 'Emily Brown', receiver_name: 'David Miller', created_at: '2023-08-12 09:15:33' }
+                    ];
+                    
+                    const parcelsList = document.getElementById('parcels-list');
+                    parcelsList.classList.remove('hidden');
+                    
+                    let html = '<h4>All Parcels</h4>';
+                    parcels.forEach(parcel => {
+                        html += `
+                            <div class="parcel-item">
+                                <h5>Parcel #${parcel.id} (${parcel.tracking_no})</h5>
+                                <p class="parcel-detail"><strong>Status:</strong> ${parcel.status}</p>
+                                <p class="parcel-detail"><strong>Sender:</strong> ${parcel.sender_name}</p>
+                                <p class="parcel-detail"><strong>Receiver:</strong> ${parcel.receiver_name}</p>
+                                <p class="parcel-detail"><strong>Created:</strong> ${parcel.created_at}</p>
+                            </div>
+                        `;
+                    });
+                    parcelsList.innerHTML = html;
+                    addDebugInfo('Parcels list displayed');
+                });
+            }
+
+            // Email test function
+            const testEmailBtn = document.getElementById('test-email-btn');
+            if (testEmailBtn) {
+                testEmailBtn.addEventListener('click', function() {
+                    addDebugInfo('Email test initiated');
+                    
+                    // Show loading state
+                    const emailTestResult = document.getElementById('email-test-result');
+                    emailTestResult.classList.remove('hidden');
+                    emailTestResult.innerHTML = '<p>Testing email configuration...</p>';
+                    
+                    // Simulate email test with delay
+                    setTimeout(() => {
+                        emailTestResult.innerHTML = `
+                            <p class="error">Email test failed. Possible issues:</p>
+                            <ul>
+                                <li>SMTP server not configured correctly</li>
+                                <li>Gmail security settings blocking access</li>
+                                <li>PHP mail() function not working on server</li>
+                                <li>Check your server's error logs for details</li>
+                            </ul>
+                            <p>Try these solutions:</p>
+                            <ol>
+                                <li>Use an App Password if you have 2FA enabled on Gmail</li>
+                                <li>Enable less secure apps in Gmail settings (if available)</li>
+                                <li>Try a different SMTP service (SendGrid, Mailgun, etc.)</li>
+                                <li>Check your PHP configuration for mail settings</li>
+                            </ol>
+                        `;
+                        addDebugInfo('Email test completed with errors');
+                    }, 2000);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
